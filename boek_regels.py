@@ -8,7 +8,7 @@ deze logica in tests draait zonder browser. boek_baan.py importeert hieruit.
 import re
 from datetime import datetime, timedelta
 
-PADEL_BANEN = ["Padel 4", "Padel 6", "Padel 5", "Padel 3", "Padel 2", "Padel 1"]
+PADEL_BANEN = ["Padel 4", "Padel 6", "Padel 5", "Padel 3", "Padel 2", "Padel 1", "Padel 7"]
 TENNIS_BANEN = ["Tennis 04", "Tennis 05", "Tennis 06", "Tennis 07",
                 "Tennis 08", "Tennis 09", "Tennis 11", "Tennis 12"]
 
@@ -18,8 +18,8 @@ TENNIS_BANEN = ["Tennis 04", "Tennis 05", "Tennis 06", "Tennis 07",
 # hier niet. Accounts die hier niet in staan (bv. chris_van_waardenburg, die
 # alleen tennis boekt) vallen terug op de offset-spreiding over PADEL_BANEN.
 PADEL_VOORKEUR_PER_ACCOUNT = {
-    "joris_van_den_broek": ["Padel 6", "Padel 5", "Padel 4", "Padel 3", "Padel 2", "Padel 1"],
-    "toine_aanraad":       ["Padel 5", "Padel 6", "Padel 4", "Padel 3", "Padel 2", "Padel 1"],
+    "joris_van_den_broek": ["Padel 6", "Padel 5", "Padel 4", "Padel 3", "Padel 2", "Padel 1", "Padel 7"],
+    "toine_aanraad":       ["Padel 5", "Padel 6", "Padel 4", "Padel 3", "Padel 2", "Padel 1", "Padel 7"],
 }
 
 
@@ -96,7 +96,7 @@ def baan_voorkeur(gebruiker: str, sport: str, gebruiker_ids=None) -> list:
 
     De offset komt uit de positie in de (gesorteerde) gebruikerslijst, niet uit
     een hash of toeval: dat spreidt N accounts gelijkmatig over de banen, botst
-    gegarandeerd niet bij N <= 6, blijft gelijk als gebruikers.json herordend
+    gegarandeerd niet bij N <= 7, blijft gelijk als gebruikers.json herordend
     wordt, en houdt logs tussen runs vergelijkbaar.
 
     Tennis blijft ongemoeid: daar is hoogste baan eerst een bewuste keuze omdat

@@ -390,11 +390,11 @@ Bouwt en deployt de PWA (`docs/`) naar GitHub Pages via `actions/configure-pages
 LOGIN_URL     = "https://www.etv-volley.nl/mijn"
 RESERVEER_URL = "https://www.etv-volley.nl/mijn/Reservations"
 SPELER1       = "Joris van den Broek"
-PADEL_BANEN   = ["Padel 1", ..., "Padel 6"]
+PADEL_BANEN   = ["Padel 1", ..., "Padel 7"]  # Padel 7 toegevoegd 2026-12-06, achteraan in alle voorkeurslijsten
 TENNIS_BANEN  = ["Tennis 04", ..., "Tennis 12"]  # Smashcourt-courts (banen 04-12, geen 10)
 ```
 
-`kies_baan_en_tijd` filtert op sport (padel: Padel 1-6, tennis: Smashcourt-courts 04-12).
+`kies_baan_en_tijd` filtert op sport (padel: Padel 1-7, tennis: Smashcourt-courts 04-12).
 
 ### Wachtrij-pad
 
