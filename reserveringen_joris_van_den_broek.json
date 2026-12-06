@@ -1,4 +1,24 @@
 {
-  "bijgewerkt": "2026-12-05T15:39:49",
-  "reserveringen": []
+  "bijgewerkt": "2026-12-06T07:02:47",
+  "reserveringen": [
+    {
+      "id": "2026-12-08_1930_padel-4",
+      "datum": "2026-12-08",
+      "tijd": "19:30",
+      "baan": "Padel 4",
+      "tekst": "08-12-2026\t19:30 - 20:30\tPadel 4\t\t\nWijzigen\n\t\nAnnuleren",
+      "cancel": {
+        "btnTekst": "Annuleren",
+        "btnHref": null,
+        "btnDataUrl": null,
+        "btnDataId": null
+      },
+      "spelers": [
+        "Joris van den Broek",
+        "Jan Verhoeven",
+        "Herman Brugmans",
+        "Teo van Deurzen"
+      ]
+    }
+  ]
 }
