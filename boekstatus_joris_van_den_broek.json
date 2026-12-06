@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "reden": "Gereserveerd: Padel 5 om 19:30",
-  "datum": "2026-12-01",
+  "reden": "Gereserveerd: Padel 4 om 19:30",
+  "datum": "2026-12-08",
   "tijd": "19:30",
   "sport": "padel",
   "spelers": [
@@ -10,6 +10,6 @@
     "Herman Brugmans",
     "Teo van Deurzen"
   ],
-  "baan": "Padel 5",
-  "tijdstip": "2026-11-29T07:01:00+01:00"
+  "baan": "Padel 4",
+  "tijdstip": "2026-12-06T07:00:59+01:00"
 }
