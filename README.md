@@ -164,7 +164,7 @@ Login + spelers gebeurt ruim voor 07:00. Vanaf 07:00:01 wordt dag-keuze geprobee
 
 | Sport | Volgorde | Waarom |
 |-------|----------|--------|
-| Padel | Padel 1 → 6 (laagste eerst) | Ongewijzigd sinds het begin |
+| Padel | Joris: 6 → 5 → 4 → 3 → 2 → 1 → 7; Toine: 5 → 6 → 4 → 3 → 2 → 1 → 7; overige accounts roteren over 4, 6, 5, 3, 2, 1, 7 | Vaste voorkeur per account (`PADEL_VOORKEUR_PER_ACCOUNT`). Padel 7 is nieuw (dec 2026) en staat bewust achteraan tot er een voorkeur is |
 | Tennis | 12 → 11 → 09 → ... → 04 (hoogste eerst) | Baan 4 is de slechtste baan en werd door de DOM-volgorde altijd als eerste gekozen. Baan 10 bestaat niet |
 
 De log toont per boekpoging `Vrije banen op voorkeursvolgorde: ...`, zodat te controleren is welke banen vrij waren en in welke volgorde ze zijn overwogen. Zie [knltb-autoboek.md sectie 13.18](knltb-autoboek.md#1318-baankeuze-volgorde-en-de-raw-string-valkuil).
