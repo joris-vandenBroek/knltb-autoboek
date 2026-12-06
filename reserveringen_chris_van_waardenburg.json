@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-05T15:39:51",
+  "bijgewerkt": "2026-12-06T07:02:44",
   "reserveringen": [
     {
       "id": "2026-12-07_0930_padel-3",
@@ -18,6 +18,25 @@
         "Teo van Deurzen",
         "Jeannette Warner",
         "Jan Brugmans"
+      ]
+    },
+    {
+      "id": "2026-12-08_2000_tennis-12",
+      "datum": "2026-12-08",
+      "tijd": "20:00",
+      "baan": "Tennis 12",
+      "tekst": "08-12-2026\t20:00 - 21:30\t12\t\t\nWijzigen\n\t\nAnnuleren",
+      "cancel": {
+        "btnTekst": "Annuleren",
+        "btnHref": null,
+        "btnDataUrl": null,
+        "btnDataId": null
+      },
+      "spelers": [
+        "Chris van Waardenburg",
+        "Bert Hovenkamp",
+        "Theo Minneboo",
+        "Wim Bor"
       ]
     }
   ]
