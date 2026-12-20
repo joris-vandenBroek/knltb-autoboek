@@ -1,4 +1,24 @@
 {
-  "bijgewerkt": "2026-12-19T11:58:03",
-  "reserveringen": []
+  "bijgewerkt": "2026-12-20T07:03:04",
+  "reserveringen": [
+    {
+      "id": "2026-12-22_2030_padel-5",
+      "datum": "2026-12-22",
+      "tijd": "20:30",
+      "baan": "Padel 5",
+      "tekst": "22-12-2026\t20:30 - 21:30\tPadel 5\t\t\nWijzigen\n\t\nAnnuleren",
+      "cancel": {
+        "btnTekst": "Annuleren",
+        "btnHref": null,
+        "btnDataUrl": null,
+        "btnDataId": null
+      },
+      "spelers": [
+        "Toine Aanraad",
+        "Peter Nijhof",
+        "Jan van Bragt",
+        "Dirk Hanssen"
+      ]
+    }
+  ]
 }
