@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "reden": "Gereserveerd: Tennis 12 om 20:00",
-  "datum": "2026-12-15",
+  "datum": "2026-12-22",
   "tijd": "20:00",
   "sport": "tennis",
   "spelers": [
@@ -11,5 +11,5 @@
     "Wim Bor"
   ],
   "baan": "Tennis 12",
-  "tijdstip": "2026-12-13T07:01:02+01:00"
+  "tijdstip": "2026-12-20T07:01:05+01:00"
 }
