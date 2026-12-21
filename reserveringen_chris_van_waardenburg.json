@@ -1,25 +1,6 @@
 {
-  "bijgewerkt": "2026-12-20T12:04:15",
+  "bijgewerkt": "2026-12-21T14:28:55",
   "reserveringen": [
-    {
-      "id": "2026-12-21_0930_padel-3",
-      "datum": "2026-12-21",
-      "tijd": "09:30",
-      "baan": "Padel 3",
-      "tekst": "21-12-2026\t09:30 - 10:30\tPadel 3\t\t\nWijzigen\n\t\nAnnuleren",
-      "cancel": {
-        "btnTekst": "Annuleren",
-        "btnHref": null,
-        "btnDataUrl": null,
-        "btnDataId": null
-      },
-      "spelers": [
-        "Chris van Waardenburg",
-        "Jan Brugmans",
-        "Teo van Deurzen",
-        "Theo Minneboo"
-      ]
-    },
     {
       "id": "2026-12-22_2000_tennis-12",
       "datum": "2026-12-22",
