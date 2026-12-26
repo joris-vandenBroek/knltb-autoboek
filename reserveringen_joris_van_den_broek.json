@@ -1,4 +1,24 @@
 {
-  "bijgewerkt": "2026-12-25T13:33:06",
-  "reserveringen": []
+  "bijgewerkt": "2026-12-26T10:44:39",
+  "reserveringen": [
+    {
+      "id": "2026-12-28_2000_padel-6",
+      "datum": "2026-12-28",
+      "tijd": "20:00",
+      "baan": "Padel 6",
+      "tekst": "28-12-2026\t20:00 - 21:00\tPadel 6\t\t\nWijzigen\n\t\nAnnuleren",
+      "cancel": {
+        "btnTekst": "Annuleren",
+        "btnHref": null,
+        "btnDataUrl": null,
+        "btnDataId": null
+      },
+      "spelers": [
+        "Joris van den Broek",
+        "Toine Aanraad",
+        "Teo van Deurzen",
+        "Peter Nijhof"
+      ]
+    }
+  ]
 }
