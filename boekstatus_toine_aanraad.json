@@ -1,15 +1,15 @@
 {
-  "status": "ok",
-  "reden": "Gereserveerd: Padel 5 om 20:30",
-  "datum": "2026-12-22",
-  "tijd": "20:30",
+  "status": "wachtrij",
+  "reden": "In wachtrij — reservering start automatisch op 27-12-2026 om 07:00",
+  "datum": "2026-12-29",
+  "tijd": "12:00",
   "sport": "padel",
   "spelers": [
     "Toine Aanraad",
-    "Peter Nijhof",
-    "Jan van Bragt",
-    "Dirk Hanssen"
+    "Jan Verhoeven",
+    "Teo van Deurzen",
+    "Theo Minneboo"
   ],
-  "baan": "Padel 5",
-  "tijdstip": "2026-12-20T07:00:59+01:00"
+  "baan": "",
+  "tijdstip": "2026-12-26T11:59:07+01:00"
 }
