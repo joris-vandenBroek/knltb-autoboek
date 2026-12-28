@@ -1,24 +1,6 @@
 {
-  "bijgewerkt": "2026-12-27T13:00:15",
+  "bijgewerkt": "2026-12-28T15:46:03",
   "reserveringen": [
-    {
-      "id": "2026-12-28_0930_padel-3",
-      "datum": "2026-12-28",
-      "tijd": "09:30",
-      "baan": "Padel 3",
-      "tekst": "28-12-2026\t09:30 - 10:30\tPadel 3\t\t\nWijzigen\n\t\nAnnuleren",
-      "cancel": {
-        "btnTekst": "Annuleren",
-        "btnHref": null,
-        "btnDataUrl": null,
-        "btnDataId": null
-      },
-      "spelers": [
-        "Chris van Waardenburg",
-        "Teo van Deurzen",
-        "Herman Brugmans"
-      ]
-    },
     {
       "id": "2026-12-29_1200_padel-1",
       "datum": "2026-12-29",
