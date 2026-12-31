@@ -13,7 +13,7 @@
 #
 # LET OP: gebruik het UNC-pad, niet L:. Schijfletters gelden per gebruikers-
 # sessie, dus een geplande taak die draait terwijl je niet bent ingelogd ziet
-# L: niet. \\192.168.1.21\Transmission\ETV-Volley\knltb-autoboek is hetzelfde
+# L: niet. \\MyCloudEX2Ultra\Transmission\ETV-Volley\knltb-autoboek is hetzelfde
 # als L:\ETV-Volley\knltb-autoboek (de oude werkmap, nu de back-up-locatie).
 #
 # Draaien:  powershell -ExecutionPolicy Bypass -File scripts\backup.ps1
@@ -21,7 +21,7 @@
 
 param(
     [string]$Bron = 'C:\Projecten\ETV-Volley\knltb-autoboek',
-    [string]$Doel = '\\192.168.1.21\Transmission\ETV-Volley\knltb-autoboek',
+    [string]$Doel = '\\MyCloudEX2Ultra\Transmission\ETV-Volley\knltb-autoboek',
     [switch]$DryRun
 )
 
