@@ -1,16 +1,16 @@
 """
 Haal alle leden op van de Ledenlijst-pagina op etv-volley.nl
-en sla op in leden.json (naam + bondsnummer per lid).
+en sla alleen de namen op in leden.json.
 
 Strategie:
 1. Login via Selenium (UC + Xvfb, bypass Cloudflare)
 2. Navigeer naar de Ledenlijst-tab
 3. Scrape naam (kolom 0) + bondsnummer (kolom 1) uit de HTML-tabel
 4. Herhaal paginering totdat er geen nieuwe leden meer bijkomen
-5. Sla op in leden.json als lijst van objecten
+5. Sla op in leden.json als lijst van {"naam": ...}
 
-Padel speelsterktes worden apart opgehaald door haal_padel_sterktes.py,
-dat automatisch getriggerd wordt door haal_leden_op.yml na afloop.
+Het bondsnummer dient alleen om dubbele rijen te herkennen en wordt niet
+opgeslagen: leden.json staat in een openbare repository.
 """
 
 import os, sys, json, time, logging
@@ -221,6 +221,11 @@ def scrape_ledenlijst(driver) -> list:
     return list(alle_leden.values())
 
 
+def publiceerbare_leden(leden: list) -> list:
+    """Wat in het openbare leden.json mag: alleen de naam, gesorteerd."""
+    return [{"naam": naam} for naam in sorted(lid["naam"] for lid in leden)]
+
+
 def main():
     if not BONDSNUMMER or not WACHTWOORD:
         log.error("Stel ETVVOLLEY_BONDSNUMMER en ETVVOLLEY_WACHTWOORD in als GitHub Secrets")
@@ -248,8 +253,7 @@ def main():
         log.error("Geen leden gevonden -- leden.json wordt NIET overschreven")
         sys.exit(1)
 
-    # Bewaar eventuele sterkte_padel uit huidige leden.json (zodat sterktes niet
-    # verloren gaan als alleen de ledenlijst opnieuw gescraped wordt)
+    # Vorige lijst, voor de controle op een kapotte scrape
     oud = []
     try:
         with open("leden.json", encoding="utf-8") as f:
@@ -269,33 +273,11 @@ def main():
         )
         sys.exit(1)
 
-    bestaande_sterktes = {}
-    try:
-        for item in oud:
-            if isinstance(item, dict) and item.get('bondsnummer'):
-                bestaande_sterktes[item['bondsnummer']] = {
-                    'sterkte_padel': item.get('sterkte_padel', ''),
-                    'rating_padel':  item.get('rating_padel', ''),
-                }
-        log.debug(f"Bestaande sterktes bewaard voor {len(bestaande_sterktes)} leden")
-    except Exception:
-        pass
-
-    for lid in leden_lijst:
-        bnr = lid.get('bondsnummer', '')
-        if bnr in bestaande_sterktes:
-            lid['sterkte_padel'] = bestaande_sterktes[bnr]['sterkte_padel']
-            lid['rating_padel']  = bestaande_sterktes[bnr]['rating_padel']
-        else:
-            lid.setdefault('sterkte_padel', '')
-            lid.setdefault('rating_padel', '')
-
-    leden_lijst.sort(key=lambda x: x['naam'])
+    leden_lijst = publiceerbare_leden(leden_lijst)
     with open("leden.json", "w", encoding="utf-8") as f:
         json.dump(leden_lijst, f, ensure_ascii=False, indent=2)
 
     log.info(f"Opgeslagen: {len(leden_lijst)} leden in leden.json")
-    log.debug(f"Voorbeeld: {json.dumps(leden_lijst[0], ensure_ascii=False)}")
 
 
 if __name__ == "__main__":

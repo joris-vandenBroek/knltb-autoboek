@@ -1158,7 +1158,7 @@
       gefilterd.forEach(lid => {
         const el = document.createElement('div');
         el.className = 'pf-item' + (lid.naam === _beheerLidGeselecteerd ? ' selected' : '');
-        el.textContent = lid.sterkte_padel ? `${lid.naam} (${lid.sterkte_padel})` : lid.naam;
+        el.textContent = lid.naam;
         el.addEventListener('click', () => selecteerBeheerLid(lid.naam));
         lijst.appendChild(el);
       });
@@ -1384,9 +1384,9 @@
       if (r.ok) {
         const data = await r.json();
         if (Array.isArray(data) && data.length > 0) {
-          // Normaliseer: oud formaat (strings) of nieuw formaat (objecten met naam+sterkte_padel)
+          // Normaliseer: oud formaat (strings) of nieuw formaat (objecten met naam)
           alleLedenLijst = data.map(item =>
-            typeof item === 'string' ? { naam: item, sterkte_padel: '' } : item
+            typeof item === 'string' ? { naam: item } : item
           );
           document.getElementById('ledenInfo').textContent = `${data.length} leden`;
           // Tijdstip van laatste refresh apart ophalen — async, niet blokkerend
@@ -2089,9 +2089,7 @@ async function laadReserveringen() {
       gefilterd.forEach(lid => {
         const el = document.createElement('div');
         el.className = 'pf-item' + (lid.naam === huidig ? ' selected' : '');
-        el.textContent = lid.sterkte_padel
-          ? `${lid.naam} (${lid.sterkte_padel})`
-          : lid.naam;
+        el.textContent = lid.naam;
         el.addEventListener('click', () => selecteer(nr, lid.naam));
         lijst.appendChild(el);
       });

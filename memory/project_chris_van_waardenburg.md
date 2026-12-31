@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-07T11:39:43.342Z
 ---
 
-Chris van Waardenburg (id `chris_van_waardenburg`, bondsnummer 00000000) is op
+Chris van Waardenburg (id `chris_van_waardenburg`) is op
 7 aug 2026 toegevoegd als derde boekende gebruiker in knltb-autoboek, naast
 Joris van den Broek en Toine Aanraad. Let op de spelling: **Waardenburg** met
 dubbel a.

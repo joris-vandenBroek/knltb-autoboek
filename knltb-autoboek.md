@@ -19,7 +19,7 @@
 9. [boek_baan.py -- stap voor stap](#9-boek_baanpy--stap-voor-stap)
 10. [lees_reserveringen.py -- reserveringen + annuleren](#10-lees_reserveringenpy--reserveringen--annuleren)
 11. [haal_leden_op.py -- ledenlijst scrapen](#11-haal_leden_oppy--ledenlijst-scrapen)
-12. [haal_padel_sterktes.py -- padel speelsterktes ophalen](#12-haal_padel_sterktesppy--padel-speelsterktes-ophalen)
+12. [Padel speelsterktes (vervallen)](#12-padel-speelsterktes-vervallen)
 13. [Technische valkuilen en beslissingen](#13-technische-valkuilen-en-beslissingen)
 14. [Wijzigingen aanbrengen](#14-wijzigingen-aanbrengen)
 15. [Toekomstige features -- multi-user setup](#15-toekomstige-features--multi-user-setup)
@@ -64,7 +64,7 @@ Klaar -- e-mail van ETV Volley
 beheer_reserveringen.yml -> Google Agenda sync (aanmaken + verwijderen)
 ```
 
-De **ledenlijst** (`leden.json`) wordt los bijgehouden via `haal_leden_op.yml` (wekelijks of handmatig). Na een ledenlijst-refresh worden automatisch de **padel speelsterktes** opgehaald via `haal_padel_sterktes.yml`. Gebruikt door de PWA voor de speler-dropdowns.
+De **ledenlijst** (`leden.json`) wordt los bijgehouden via `haal_leden_op.yml` (wekelijks of handmatig). Het bestand bevat alleen namen. Gebruikt door de PWA voor de speler-dropdowns.
 
 De **actieve reserveringen** (`reserveringen.json`) worden bijgehouden via `lees_reserveringen.py` + `beheer_reserveringen.yml`, getriggerd vanuit de PWA bij Verversen of Annuleren.
 
@@ -120,25 +120,15 @@ flowchart TD
     I --> J([PWA toont bijgewerkte lijst])
 ```
 
-### Flow 3 -- Ledenlijst + padel speelsterktes bijwerken
+### Flow 3 -- Ledenlijst bijwerken
 
 ```mermaid
 flowchart TD
     A([Maandag 07:00 NL\nof handmatig]) --> B[haal_leden_op.yml]
     B --> C[haal_leden_op.py\nlogin ETV Volley via Selenium]
     C --> D[Scrape ledenlijst\npagina voor pagina]
-    D --> E[Commit leden.json\n977 leden]
-    E --> F[Trigger haal_padel_sterktes.yml]
-
-    F --> G[haal_padel_sterktes.py\nlogin mijnknltb.toernooi.nl]
-    G --> H[Cookie wall accepteren]
-    H --> I[Login met KNLTB_LOGINNAAM\nen KNLTB_WACHTWOORD]
-    I --> J{Per lid met bondsnummer}
-    J --> K[DoSearch op bondsnummer\nzoek player-profile link]
-    K --> L[Haal profielpagina op\nextraheer Padel Dubbel sterkte]
-    L --> J
-    J -- Alle leden verwerkt --> M[Commit leden.json\nmet sterkte_padel + rating_padel]
-    M --> N([Klaar: PWA toont\nbijgewerkte ledenlijst])
+    D --> E[Commit leden.json\nalleen namen]
+    E --> F([Klaar: PWA toont\nbijgewerkte ledenlijst])
 ```
 
 ### Flow 4 -- Timing op reserveringsdatum
@@ -184,8 +174,7 @@ knltb-autoboek/
 |-- boek_baan.py                 # Hoofdscript: Selenium-reservering + wachtrij
 |-- lees_reserveringen.py        # Scrape + annuleer actieve reserveringen
 |-- haal_leden_op.py             # Scrape de ledenlijst -> leden.json
-|-- haal_padel_sterktes.py       # Haal padel speelsterktes -> leden.json
-|-- leden.json                   # Cache van alle ETV-leden met padel sterktes (~977 leden)
+|-- leden.json                   # Namen van alle ETV-leden
 |-- reserveringen_<gebruiker>.json   # Cache van actieve reserveringen per gebruiker
 |-- agenda_items_<gebruiker>.json    # Mapping reservering-ID -> Google Agenda event-ID
 |-- wachtrij/                    # Reserveringen voor speeldatums > dag+2
@@ -200,8 +189,7 @@ knltb-autoboek/
     |-- boek.yml                 # Voer een reservering uit
     |-- verwerk_wachtrij.yml     # Verwerk wachtrij (door cron-job.org getriggerd)
     |-- beheer_reserveringen.yml # Scrape of annuleer reservering (vanuit PWA)
-    |-- haal_leden_op.yml        # Ledenlijst-refresh (maandag 07:00) + trigger padel sterktes
-    |-- haal_padel_sterktes.yml  # Padel speelsterktes ophalen via mijnknltb.toernooi.nl
+    |-- haal_leden_op.yml        # Ledenlijst-refresh (maandag 07:00)
     \-- publiceer_pwa.yml        # Deploy docs/ naar GitHub Pages (alleen bij docs/**-wijzigingen)
 ```
 
@@ -364,16 +352,9 @@ Run: `python lees_reserveringen.py` (of met `--cancel ID`). Schrijft `reserverin
 
 ### 8.4 haal_leden_op.yml
 
-**Trigger:** `workflow_dispatch` of `schedule: '0 5 * * 1'` (07:00 NL maandag).  
-**Na succes:** triggert automatisch `haal_padel_sterktes.yml` via `gh workflow run`.
+**Trigger:** `workflow_dispatch` of `schedule: '0 5 * * 1'` (07:00 NL maandag).
 
-### 8.5 haal_padel_sterktes.yml
-
-**Trigger:** `workflow_dispatch` (handmatig of na `haal_leden_op.yml`).  
-**Input:** `max_leden` (0 = alle leden, >0 = testrun).  
-**Secrets:** `KNLTB_LOGINNAAM` + `KNLTB_WACHTWOORD`.
-
-### 8.6 publiceer_pwa.yml
+### 8.5 publiceer_pwa.yml
 
 **Naam:** Publiceer PWA  
 **Trigger:** `push` op `main` met `paths: ['docs/**']`, of handmatig via `workflow_dispatch`.
@@ -476,54 +457,11 @@ Met `--cancel <id>`: annuleer die reservering op ETV-site. Als de ETV-annulering
 5. Fallback per letter als <10 namen
 6. Sorteer + schrijf `leden.json` + commit/push
 
-Na succes triggert de workflow automatisch `haal_padel_sterktes.yml`.
-
 ---
 
-## 12. haal_padel_sterktes.py -- padel speelsterktes ophalen
+## 12. Padel speelsterktes (vervallen)
 
-### Doel
-
-Vult `sterkte_padel` en `rating_padel` in `leden.json` voor elk lid met een Padel Dubbel speelsterkte op mijnknltb.toernooi.nl.
-
-### Strategie
-
-Geen Selenium -- mijnknltb.toernooi.nl heeft geen Cloudflare-bescherming. Pure `requests.Session` volstaat.
-
-### Login-flow (mijnknltb)
-
-1. **Cookie wall:** GET `/cookiewall?returnurl=/user/login` -> POST acceptatie
-2. **Login-pagina:** GET `/user/login` -> extraheer `__RequestVerificationToken`
-3. **Login-POST:** veld heet `Login` (niet `Username`!), plus `Password`, `__RequestVerificationToken`, `ReturnUrl`
-4. **Verificatie:** URL mag niet meer `/login` of `/cookiewall` bevatten
-
-### DoSearch endpoint
-
-```
-GET /find/player/DoSearch?Query={bondsnummer}&Page=1&SportID=0
-X-Requested-With: XMLHttpRequest
-```
-
-Retourneert HTML met `href="/player-profile/{guid}"` links.
-
-### Padel sterkte extractie
-
-```python
-r'title="Padel Dubbel"[^>]*>.*?'
-r'<span class="tag-duo__title">(.*?)</span>.*?'
-r'<span class="tag-duo__value">(.*?)</span>'
-```
-
-### Output in leden.json
-
-```json
-{
-  "naam": "Toine Aanraad",
-  "bondsnummer": "12345678",
-  "sterkte_padel": "7",
-  "rating_padel": "7,3215"
-}
-```
+Het ophalen van speelsterktes is verwijderd. `leden.json` staat in een openbare repository en bevat alleen namen; bondsnummers en sterktes worden niet opgeslagen.
 
 ---
 
@@ -645,7 +583,7 @@ PowerShell's `[System.IO.File]::WriteAllBytes` met `UTF8.GetBytes()` schrijft ee
 9. [boek_baan.py -- stap voor stap](#9-boek_baanpy--stap-voor-stap)
 10. [lees_reserveringen.py -- reserveringen + annuleren](#10-lees_reserveringenpy--reserveringen--annuleren)
 11. [haal_leden_op.py -- ledenlijst scrapen](#11-haal_leden_oppy--ledenlijst-scrapen)
-12. [haal_padel_sterktes.py -- padel speelsterktes ophalen](#12-haal_padel_sterktesppy--padel-speelsterktes-ophalen)
+12. [Padel speelsterktes (vervallen)](#12-padel-speelsterktes-vervallen)
 13. [Technische valkuilen en beslissingen](#13-technische-valkuilen-en-beslissingen)
 14. [Wijzigingen aanbrengen](#14-wijzigingen-aanbrengen)
 15. [Toekomstige features -- multi-user setup](#15-toekomstige-features--multi-user-setup)

@@ -48,8 +48,7 @@ Gehost als Progressive Web App op GitHub Pages.
 | `etv_common.py` | Gedeelde ETV-login flow (gebruikt door lees_reserveringen + haal_leden_op) |
 | `lees_reserveringen.py` | Scrape actieve reserveringen + annuleren + Google Agenda synchronisatie (aanmaken + verwijderen) |
 | `haal_leden_op.py` | Scrape de ledenlijst -> `leden.json` |
-| `haal_padel_sterktes.py` | Haal padel speelsterktes op van mijnknltb.toernooi.nl -> `leden.json` |
-| `leden.json` | Cache van alle ETV-leden met padel speelsterktes (autocomplete bron voor PWA) |
+| `leden.json` | Namen van alle ETV-leden (autocomplete bron voor PWA) |
 | `gebruikers.json` | Lijst van actieve gebruikers met ID en naam (niet-gevoelig, in repo) |
 | `herhalingen.json` | Wekelijks terugkerende reserveringen (weekdag, tijd, sport, boeker, 4 spelers). `gegenereerd_tot` wordt door de generator beheerd |
 | `genereer_herhalingen.py` | Maakt wachtrij-items aan uit `herhalingen.json` -- alleen stdlib, geen dependencies |
@@ -62,8 +61,7 @@ Gehost als Progressive Web App op GitHub Pages.
 | `.github/workflows/boek.yml` | Voert een reservering uit (getriggerd door PWA of wachtrij) |
 | `.github/workflows/verwerk_wachtrij.yml` | Werkt 's ochtends 07:00 NL de wachtrij af |
 | `.github/workflows/beheer_reserveringen.yml` | Scrape of annuleer een reservering -- dagelijks 07:30 NL + vanuit PWA |
-| `.github/workflows/haal_leden_op.yml` | Wekelijkse ledenlijst-refresh (maandag 07:00) -- triggert daarna automatisch haal_padel_sterktes.yml |
-| `.github/workflows/haal_padel_sterktes.yml` | Haal padel speelsterktes op via mijnknltb.toernooi.nl (getriggerd na ledenlijst-refresh) |
+| `.github/workflows/haal_leden_op.yml` | Wekelijkse ledenlijst-refresh (maandag 07:00) |
 | `.github/workflows/publiceer_pwa.yml` | Deployt `docs/` naar GitHub Pages -- alleen bij wijzigingen onder `docs/**`, niet bij elke commit |
 | `.github/workflows/genereer_herhalingen.yml` | Genereert wekelijks (maandag 06:00 NL) wachtrij-items uit `herhalingen.json` |
 
@@ -186,14 +184,13 @@ De PWA haalt bij elke open, bij terugkomen in de app en elke 3 minuten de laatst
 
 ---
 
-## Ledenlijst en padel speelsterktes bijhouden
+## Ledenlijst bijhouden
 
-`leden.json` wordt elke maandag 07:00 NL automatisch bijgewerkt via `haal_leden_op.yml`. Daarna worden automatisch de padel speelsterktes opgehaald van mijnknltb.toernooi.nl via `haal_padel_sterktes.yml`.
+`leden.json` wordt elke maandag 07:00 NL automatisch bijgewerkt via `haal_leden_op.yml`. Het bestand bevat alleen namen, omdat deze repository openbaar is.
 
 Handmatig:
 - **In de app:** tik Verversen onderin de spelers-sectie
 - **GitHub:** Actions -> Ledenlijst ophalen -> Run workflow
-- **Alleen padel sterktes:** Actions -> Padel speelsterktes ophalen -> Run workflow
 
 De PWA toont onder het ledenaantal "Laatst ververst op DD-MM-YYYY".
 
@@ -216,7 +213,6 @@ De PWA toont onder het ledenaantal "Laatst ververst op DD-MM-YYYY".
 | Naam niet gevonden in autocomplete | Tik Verversen om de ledenlijst bij te werken |
 | App vraagt PAT | Voer GitHub PAT in via tandwiel (eenmalig per apparaat, scope `workflow` is genoeg) |
 | Annuleren werkt niet | Check beheer_reserveringen log. Als ETV-annulering slaagt wordt agenda-event direct verwijderd. Als ETV-annulering mislukt blijft het agenda-event bewust staan. |
-| Padel sterktes niet bijgewerkt | Check Actions -> Padel speelsterktes ophalen. Controleer `KNLTB_LOGINNAAM` en `KNLTB_WACHTWOORD` secrets |
 | PWA toont oude versie na een wijziging in `docs/` | Check Actions -> Publiceer PWA. Bouwt alleen bij wijzigingen onder `docs/**` -- geen run gestart betekent dat de commit `docs/` niet raakte. Handmatig opnieuw draaien kan via "Run workflow" |
 
 ---
